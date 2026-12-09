@@ -707,7 +707,11 @@
   }
 
   function scrollToBottom(instant) {
-    els.messages.scrollTo({ top: els.messages.scrollHeight, behavior: instant ? 'auto' : 'smooth' });
+    if (instant) {
+      els.messages.scrollTop = els.messages.scrollHeight;
+    } else {
+      els.messages.scrollTo({ top: els.messages.scrollHeight, behavior: 'smooth' });
+    }
   }
 
   /* ---------------------------------------------------------

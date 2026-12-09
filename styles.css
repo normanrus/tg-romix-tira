@@ -310,7 +310,6 @@ button { font: inherit; color: inherit; }
   padding: 10px 18px 18px;
   display: flex;
   flex-direction: column;
-  scroll-behavior: smooth;
   overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: rgba(120, 140, 160, 0.45) transparent;

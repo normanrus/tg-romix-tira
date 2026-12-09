@@ -23,7 +23,7 @@
 
   const byId = new Map(messages.map((m) => [String(m.id), m]));
 
-  let pinned = true;
+  let pinned = false;
 
   const els = {
     messages: document.getElementById('messages'),
@@ -683,10 +683,11 @@
     });
   }
 
-  function initScroll() {
-    const nearBottom = () =>
-      els.messages.scrollHeight - els.messages.scrollTop - els.messages.clientHeight < 140;
+  function nearBottom() {
+    return els.messages.scrollHeight - els.messages.scrollTop - els.messages.clientHeight < 140;
+  }
 
+  function initScroll() {
     els.messages.addEventListener(
       'scroll',
       () => {
@@ -706,14 +707,6 @@
     });
   }
 
-  function scrollToBottom(instant) {
-    if (instant) {
-      els.messages.scrollTop = els.messages.scrollHeight;
-    } else {
-      els.messages.scrollTo({ top: els.messages.scrollHeight, behavior: 'smooth' });
-    }
-  }
-
   /* ---------------------------------------------------------
      Boot
      --------------------------------------------------------- */
@@ -725,16 +718,14 @@
     initSearch();
     initLightbox();
     initScroll();
-    els.scrollDown.hidden = true;
     requestAnimationFrame(() => {
       const hashTarget = location.hash ? document.getElementById(location.hash.slice(1)) : null;
       if (hashTarget) {
-        pinned = false;
         hashTarget.scrollIntoView({ block: 'center' });
       } else {
-        scrollToBottom(true);
+        els.messages.scrollTop = 0;
       }
-      els.scrollDown.hidden = !hashTarget;
+      els.scrollDown.hidden = nearBottom();
     });
   }
 

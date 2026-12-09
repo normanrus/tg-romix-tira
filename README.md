@@ -2,6 +2,8 @@
 
 Статический сайт-архив в стиле Telegram. Работает на GitHub Pages без сборки и сервера: открывается как обычный `index.html`.
 
+**Сайт:** https://normanrus.github.io/tg-romix-tira/ — открывается с первого сообщения.
+
 ## Что внутри
 
 | Файл / папка | Назначение |
@@ -62,9 +64,17 @@ window.CONVERSATION = {
 
 ## Публикация на GitHub Pages
 
-1. Создайте публичный репозиторий и загрузите файлы в корень.
-2. Settings → Pages → Source: **Deploy from a branch**, branch `main`, folder `/ (root)`.
-3. Через минуту сайт откроется по адресу `https://<логин>.github.io/<репозиторий>/`.
+Репозиторий: https://github.com/normanrus/tg-romix-tira
+
+Pages собирает сайт из ветки `gh-pages`, а рабочая ветка — `main`. Чтобы не пушить дважды, в `.github/workflows/sync-pages.yml` висит воркфлоу: каждый пуш в `main` автоматически зеркалится в `gh-pages`, после чего Pages пересобирается сам.
+
+То есть для обновления сайта достаточно закоммитить и запушить в `main`:
+
+```bash
+git push origin main
+```
+
+Сайт обновится через минуту-другую.
 
 ## Приватность
 

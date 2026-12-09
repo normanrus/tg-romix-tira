@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Импорт переписки — Telegram JSON</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 28px 16px 60px;
+    font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #eef2f7;
+    color: #10161d;
+  }
+  @media (prefers-color-scheme: dark) {
+    body { background: #0e1a26; color: #e9eff6; }
+    .card { background: #16202b !important; border-color: rgba(255,255,255,.08) !important; }
+    input, select, button { background: #1c2a38 !important; color: #e9eff6 !important; border-color: rgba(255,255,255,.12) !important; }
+    .muted { color: #8b98a7 !important; }
+    .row:hover { background: rgba(255,255,255,.04) !important; }
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  h2 { font-size: 15px; margin: 24px 0 10px; }
+  .muted { color: #6d7b8a; font-size: 13.5px; }
+  .card {
+    background: #fff;
+    border: 1px solid rgba(16,22,29,.08);
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 10px 30px -18px rgba(10,25,45,.35);
+    margin-top: 18px;
+  }
+  label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+  input[type=file], input[type=text], select {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid rgba(16,22,29,.18);
+    border-radius: 9px;
+    font: inherit;
+    background: #fff;
+    color: inherit;
+  }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid rgba(127,145,165,.18); }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #6d7b8a; }
+  .row:hover { background: rgba(51,144,236,.05); }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .name { max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  button {
+    margin-top: 18px;
+    padding: 11px 18px;
+    border: 0;
+    border-radius: 10px;
+    background: #3390ec;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button:disabled { opacity: .5; cursor: default; }
+  .hint { margin-top: 14px; font-size: 13px; line-height: 1.5; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; }
+  .status { margin-top: 12px; font-size: 14px; }
+  .status.error { color: #d64545; }
+  .status.ok { color: #2e9e5b; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Импорт переписки</h1>
+  <p class="muted">Telegram Desktop → «Экспорт истории чата» → формат JSON. Файл обрабатывается здесь, в браузере: никуда не отправляется.</p>
+
+  <div class="card">
+    <label for="file">Файл result.json</label>
+    <input id="file" type="file" accept=".json,application/json">
+    <div class="status" id="status"></div>
+  </div>
+
+  <div class="card" id="setup" hidden>
+    <h2 style="margin-top:0">Кто в переписке</h2>
+    <p class="muted" id="chatInfo"></p>
+
+    <div class="grid">
+      <div>
+        <label for="rightSel">Справа (мои сообщения)</label>
+        <select id="rightSel"></select>
+      </div>
+      <div>
+        <label for="leftSel">Слева (собеседник)</label>
+        <select id="leftSel"></select>
+      </div>
+      <div>
+        <label for="rightName">Имя справа</label>
+        <input id="rightName" type="text">
+      </div>
+      <div>
+        <label for="leftName">Имя слева</label>
+        <input id="leftName" type="text">
+      </div>
+    </div>
+
+    <h2>Участники</h2>
+    <table>
+      <thead><tr><th>Имя</th><th class="num">Сообщений</th><th>id</th></tr></thead>
+      <tbody id="participants"></tbody>
+    </table>
+
+    <button id="download" type="button">Скачать conversation.js</button>
+    <p class="hint muted">
+      Положите файл в <code>data/conversation.js</code>. Папки <code>photos/</code> и
+      <code>stickers/</code> из экспорта скопируйте в корень сайта — пути в данных уже
+      указывают на них.
+    </p>
+  </div>
+</div>
+
+<script src="import.js"></script>
+</body>
+</html>
